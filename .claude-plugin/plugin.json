@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "appsolo",
+  "displayName": "Appsolo",
+  "version": "0.14.1",
+  "description": "Agent skills for Appsolo: connect the MCP server, set up the mobile SDK, and ship iOS builds to TestFlight and Android builds to Play internal testing, with the stores' real pitfalls encoded.",
+  "author": {
+    "name": "Appsolo",
+    "url": "https://swiss.remneys.com"
+  },
+  "homepage": "https://swiss.remneys.com",
+  "privacyPolicyUrl": "https://swiss.remneys.com/privacy",
+  "repository": "https://github.com/appsolo-dev/appsolo-plugin",
+  "license": "MIT",
+  "keywords": [
+    "appsolo",
+    "mcp",
+    "onboarding",
+    "expo",
+    "react-native",
+    "subscriptions",
+    "analytics"
+  ],
+  "skills": [
+    "./skills/"
+  ],
+  "mcpServers": {
+    "appsolo": {
+      "type": "http",
+      "url": "${SWISS_KNIFE_MCP_URL:-https://swiss.remneys.com/api/mcp}"
+    }
+  }
+}

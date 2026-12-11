@@ -1,0 +1,9 @@
+<!-- Appsolo mark (composer icon, dark): the faceted A with the brand gradient (sunrise, rose, violet). Source of truth for the PNG/ICO renders (bun run gen:brand-assets). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Appsolo</title>
+  <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e5b"/><stop offset=".5" stop-color="#e5566e"/><stop offset="1" stop-color="#8a5bd0"/></linearGradient></defs>
+  <polygon points="289.8,21 330.4,21 404.8,169.8 404.8,190.1 438.6,237.4 445.4,332.1 425.1,399.7 414.9,409.8 303.3,136" fill="url(#a)"/>
+  <polygon points="208.7,136 97.1,409.8 86.9,399.7 66.6,332.1 73.4,237.4 107.2,190.1 107.2,169.8 181.6,21 222.2,21" fill="url(#a)"/>
+  <polygon points="218.8,376 293.2,376 330.4,467.3 303.3,491 208.7,491 181.6,467.3" fill="url(#a)"/>
+  <polygon points="235.7,129.2 276.3,129.2 398,423.4 374.3,453.8 350.7,453.8 306.7,345.6 205.3,345.6 161.3,453.8 137.7,453.8 114,423.4" fill="url(#a)"/>
+</svg>
