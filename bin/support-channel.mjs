@@ -88,7 +88,7 @@ async function main() {
     demo || replayPath ? null : (await readFile(file, "utf8")).trim();
   if (!demo && !replayPath && !token)
     throw Error("Empty Appsolo read token file.");
-  const endpoint = "https://swiss.remneys.com/api/mcp";
+  const endpoint = "https://api.appsolo.dev/api/mcp";
   let id = 0;
   let protocolVersion = "2025-03-26";
   async function rpc(method, params, notice = false) {

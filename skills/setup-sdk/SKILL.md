@@ -66,7 +66,7 @@ Read [references/preflight.md](references/preflight.md). In short:
    browser sign-in (or `/mcp` -> appsolo -> Authenticate), then retry. Not
    connected at all: `npx appsolo@latest init` in the project installs the
    plugin in Claude Code and Codex without a token (the steps for any agent
-   are at `https://swiss.remneys.com/start`).
+   are at `https://appsolo.dev/start`).
 2. `appsolo:plan_get`, once: see [Plans](#plans) below for what to tell the
    user on Free.
 3. Detect the stack from files, first match wins: Expo, bare React Native, native

@@ -1,10 +1,10 @@
 # Appsolo plugin
 
 Ship and monetize mobile apps from chat. This plugin connects ChatGPT, Codex
-and Claude Code to [Appsolo](https://swiss.remneys.com): iOS and Android
+and Claude Code to [Appsolo](https://appsolo.dev): iOS and Android
 builds, TestFlight and Google Play releases, store listings, subscription
 products, push, and crash and revenue analytics, through the Appsolo MCP
-server (`https://swiss.remneys.com/api/mcp`).
+server (`https://api.appsolo.dev/api/mcp`).
 
 It bundles two things:
 
@@ -111,14 +111,14 @@ server to act, so add that too, below.
 ### MCP server only
 
 No skills, just the tools. The server is a streamable-HTTP MCP endpoint at
-`https://swiss.remneys.com/api/mcp` with browser sign-in (OAuth), so any MCP
+`https://api.appsolo.dev/api/mcp` with browser sign-in (OAuth), so any MCP
 client can use it:
 
 ```bash
-codex mcp add appsolo --url https://swiss.remneys.com/api/mcp
+codex mcp add appsolo --url https://api.appsolo.dev/api/mcp
 codex mcp login appsolo
 
-claude mcp add --transport http appsolo https://swiss.remneys.com/api/mcp
+claude mcp add --transport http appsolo https://api.appsolo.dev/api/mcp
 ```
 
 ## What is in this repository
@@ -126,7 +126,7 @@ claude mcp add --transport http appsolo https://swiss.remneys.com/api/mcp
 | Path                                                            | What                                                                       |
 | --------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | `plugin.json`, `.codex-plugin/plugin.json`                      | Agent Plugins manifest (ChatGPT, Codex). The two files are byte-identical. |
-| `mcp.json`                                                      | The MCP server, `https://swiss.remneys.com/api/mcp`, streamable HTTP       |
+| `mcp.json`                                                      | The MCP server, `https://api.appsolo.dev/api/mcp`, streamable HTTP         |
 | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Claude Code plugin manifest and marketplace                                |
 | `.agents/plugins/marketplace.json`                              | Codex marketplace                                                          |
 | `skills/`                                                       | The 14 skills, `skills/<name>/SKILL.md` plus `references/`                 |
@@ -141,7 +141,7 @@ Releases carry two archives, both with the files at the archive root:
 This repository is generated from the Appsolo monorepo on every change and
 holds nothing else: no server code and no credentials. Edits made here directly
 are overwritten by the next sync. Report problems at
-[swiss.remneys.com/support](https://swiss.remneys.com/support) or open an issue
+[appsolo.dev/support](https://appsolo.dev/support) or open an issue
 here.
 
 ## License

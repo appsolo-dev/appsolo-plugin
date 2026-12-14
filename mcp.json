@@ -3,7 +3,7 @@
   "mcpServers": {
     "appsolo": {
       "type": "streamable-http",
-      "url": "https://swiss.remneys.com/api/mcp"
+      "url": "https://api.appsolo.dev/api/mcp"
     }
   }
 }

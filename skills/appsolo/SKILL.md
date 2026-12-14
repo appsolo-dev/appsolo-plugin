@@ -44,12 +44,12 @@ Node.js 20 or newer: `npx appsolo@latest init`. It finds Claude Code and Codex,
 adds the `appsolo-dev/appsolo-plugin` marketplace and installs this plugin in each
 with their own commands, needs no token, and prints the steps for anything it
 could not do. A session that was already open sees the plugin after a restart.
-The page `https://swiss.remneys.com/start` says the same for any agent.
+The page `https://appsolo.dev/start` says the same for any agent.
 
 Or connect the server alone (the user runs this once):
 
 ```
-claude mcp add --transport http appsolo https://swiss.remneys.com/api/mcp
+claude mcp add --transport http appsolo https://api.appsolo.dev/api/mcp
 ```
 
 Then `/mcp` -> appsolo -> Authenticate (a browser sign-in; OAuth, account-wide).
@@ -59,7 +59,7 @@ and the server is added with
 one workspace, a role and read/write scopes. Self-hosted: use your own origin plus
 `/api/mcp`. The Claude Code plugin does all of this through its `.mcp.json`
 (`SWISS_KNIFE_MCP_URL` overrides the origin). Codex:
-`codex mcp add appsolo --url https://swiss.remneys.com/api/mcp`, then
+`codex mcp add appsolo --url https://api.appsolo.dev/api/mcp`, then
 `codex mcp login appsolo`; the Codex plugin does this for you.
 
 `appsolo:workspace_whoami` returns your identity, role and scopes. A
