@@ -111,7 +111,6 @@ For Google Play managed publishing on/off and publishing approved changes togeth
 | Saved reports, cohorts, boards, anomalies, error merging   | `observability`                              |
 | Support inbox, replies, teammates, people                  | `support-inbox`                              |
 | Campaign links, install attribution, deferred deep links   | `attribution`                                |
-| Onboarding screens and quizzes shown to new users          | `onboarding-funnels`                         |
 | Export-compliance hold on a TestFlight build               | `ship-ios`                                   |
 | Is revenue data arriving, one-time purchases               | `monetization`                               |
 | Rehearse a release against a simulated store (sandbox)     | `sandbox`                                    |
