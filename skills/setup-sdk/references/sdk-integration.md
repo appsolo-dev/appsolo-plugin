@@ -192,7 +192,7 @@ don't.
          console.log(
            "[appsolo] configured. current offering:",
            offerings.current?.identifier ??
-             "(none — create one with the offering_create tool)",
+             "(none — create one with the offering_manage action create tool)",
            "| packages:",
            offerings.current?.availablePackages.length ?? 0
          )
