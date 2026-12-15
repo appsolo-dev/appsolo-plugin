@@ -33,7 +33,7 @@ Replacing a stored upload key requires the user’s explicit intent. To generate
 
 ## Expected upload-key fingerprint
 
-`appsolo:build_expected_upload_cert_set` with `sha256` (and `sha1` if known) records what Play expects. The upload then fails early in `appsolo:preflight_android` (`keystore_matches_expected`) instead of at Google. Note Google's error names a SHA-1; the build host compares SHA-256, so record both when you can.
+`appsolo:build_settings_set` with `upload_cert: { sha256, sha1 }` (sha1 if known) records what Play expects. The upload then fails early in `appsolo:preflight_android` (`keystore_matches_expected`) instead of at Google. Note Google's error names a SHA-1; the build host compares SHA-256, so record both when you can.
 
 ## Git token for a private repo
 

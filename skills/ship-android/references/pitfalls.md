@@ -44,7 +44,7 @@ Play rejected the bundle because it was signed with a different key than the upl
 
 1. Do not generate or save a new keystore on a guess, and do not overwrite the stored one.
 2. Ask the user which keystore Play expects. Either they hold it (save it with `appsolo:build_credentials_save`, kind `android_keystore`; an overwrite needs an approval code only on a restricted legacy connection), or they reset the upload key in Play Console (App integrity, App signing) registering the certificate from `appsolo:build_android_keystore_certificate`.
-3. After they confirm, record what Play shows with `appsolo:build_expected_upload_cert_set`, run `appsolo:preflight_android` (`keystore_matches_expected` must pass), rebuild with `appsolo:build_start`, then upload.
+3. After they confirm, record what Play shows with `appsolo:build_settings_set` (`upload_cert`), run `appsolo:preflight_android` (`keystore_matches_expected` must pass), rebuild with `appsolo:build_start`, then upload.
 
 ## Play language codes
 
