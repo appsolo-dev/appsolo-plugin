@@ -13,8 +13,8 @@ Read before any write in this list. Every tool here is `appsolo:<name>`; reads a
 
 ## Saved reports and funnels
 
-- `appsolo:saved_report_save`: `kind` is `report` (measures, filters, time range, `chart_type`) or `funnel` (2 to 10 event `steps`, or a `template_id`). `mode` is `create` (default), `overwrite` (needs `id`; keeps what you leave out) or `duplicate`. Use event and property names from `appsolo:event_list` / `appsolo:property_list` only. `dry_run` checks it without saving.
-- `appsolo:saved_report_delete`: a report that boards still show is deleted anyway and those widgets read "Report not found"; a funnel's alerts go with it. Run `dry_run: true` first, read `referenced_by` and `alerts`, tell the user, then delete.
+- `appsolo:saved_report_manage` (action `save`): `kind` is `report` (measures, filters, time range, `chart_type`) or `funnel` (2 to 10 event `steps`, or a `template_id`). `mode` is `create` (default), `overwrite` (needs `id`; keeps what you leave out) or `duplicate`. Use event and property names from `appsolo:event_list` / `appsolo:property_list` only. `dry_run` checks it without saving.
+- `appsolo:saved_report_manage` (action `delete`): a report that boards still show is deleted anyway and those widgets read "Report not found"; a funnel's alerts go with it. Run `dry_run: true` first, read `referenced_by` and `alerts`, tell the user, then delete.
 
 ## Conversion alerts and anomalies
 
@@ -23,14 +23,14 @@ Read before any write in this list. Every tool here is `appsolo:<name>`; reads a
 
 ## Cohorts
 
-- `appsolo:cohort_list` (add `cohort_id` for the definition). `appsolo:cohort_save` takes `definition`: `{ conditions: [{ eventName, operator (at_least, at_most, exactly, between), count, countUpper, timeRange, filters? }], combinator: AND | OR }`. A cohort has a size only after `appsolo:cohort_materialize` (also hourly by cron); materialise after every save, and before a report filters on it.
-- `appsolo:cohort_delete` is refused with `conflict` and the list of reports and boards that use it unless `force: true`. `dry_run: true` first.
+- `appsolo:cohort_list` (add `cohort_id` for the definition). `appsolo:cohort_manage` (action `save`) takes `definition`: `{ conditions: [{ eventName, operator (at_least, at_most, exactly, between), count, countUpper, timeRange, filters? }], combinator: AND | OR }`. A cohort has a size only after `appsolo:cohort_manage` (action `materialize`) (also hourly by cron); materialise after every save, and before a report filters on it.
+- `appsolo:cohort_manage` (action `delete`) is refused with `conflict` and the list of reports and boards that use it unless `force: true`. `dry_run: true` first.
 
 ## Boards and share links
 
-- `appsolo:board_get` (list, or one board with widgets). `appsolo:board_save` does one `op` per call: `create`, `update`, `duplicate`, `add_widget`, `edit_widget`, `remove_widget`, `set_layout`. Pass `if_updated_at` from the last read when editing, so you do not overwrite a teammate's change.
+- `appsolo:board_get` (list, or one board with widgets). `appsolo:board_manage` (action `save`) does one `op` per call: `create`, `update`, `duplicate`, `add_widget`, `edit_widget`, `remove_widget`, `set_layout`. Pass `if_updated_at` from the last read when editing, so you do not overwrite a teammate's change.
 - `appsolo:board_share_set` `enable`, `disable` or `rotate` a PUBLIC read-only link: anyone who holds the URL sees the board's inline widgets without signing in. Enabling or rotating it is a publication decision: only on the user's explicit request, and tell them the link is public. `rotate` when a link may have leaked. Every action needs an admin. While the link is on, only an admin may add or change a chart on that board, and widgets that break down by a user id, email or device id are left off the public page (`widgets_not_shown`).
-- `appsolo:board_delete` (`dry_run` first); a shared board's link dies for good.
+- `appsolo:board_manage` (action `delete`) (`dry_run` first); a shared board's link dies for good.
 
 ## Notifications
 

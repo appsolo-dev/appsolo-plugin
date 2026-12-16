@@ -16,7 +16,7 @@ remedies already answer. Pick by what you want to practise.
 | Android | `play_app_content_declaration_missing`        | The app content declaration                      |
 
 `metadata_only: true` (iOS) rejects the listing and not the binary: fix the
-text with `appsolo:listing_update` and push it; no new build.
+text with `appsolo:listing_manage` (action `update`) and push it; no new build.
 
 After a rejection, read the version's state with `appsolo:sandbox_state`
 (`REJECTED` or `METADATA_REJECTED`; Android `NOT_APPROVED`), fix what the error
