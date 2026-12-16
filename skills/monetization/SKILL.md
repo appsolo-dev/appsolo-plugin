@@ -1,6 +1,6 @@
 ---
 name: monetization
-description: Manages mobile app subscriptions and paywalls in Appsolo. Use to create a paywall, find an existing offering after a retry, add a yearly plan or entitlement, change a store price, or push a product to App Store Connect or Google Play. Also handles paywall designs, audience rules and experiments, and individual customers’ purchases, free grants, extensions and refunds. For revenue charts over time use observability.
+description: Manages mobile app subscriptions and paywalls in Appsolo. Use to create a paywall, find an existing offering after a retry, add a yearly plan or entitlement, change a store price, or push a product to App Store Connect or Google Play. Also handles paywall designs and audience rules, and individual customers’ purchases, free grants, extensions and refunds. For revenue charts over time use observability.
 ---
 
 # Set up monetization, serve paywalls, help customers
@@ -27,7 +27,6 @@ An offering is the paywall. Native clients edit its `config` or `config_patch`; 
 | Look up one customer's subscription or purchase, give free access, extend or refund                             | read references/customers.md                             |
 | Change which paywall users see (current offering, rules, audiences), a served paywall's content, an AI redesign | read references/paywalls-and-targeting.md                |
 | Use the app's own font or images on a paywall                                                                   | read references/paywalls-and-targeting.md                |
-| Run, pause, resume or change a paywall experiment, or run one for some users only                               | read references/paywalls-and-targeting.md                |
 | Connect Stripe or Paddle Billing directly, verify webhooks or match a provider customer to an app user          | Direct web billing below                                 |
 | Web purchases imported from RevenueCat (Stripe, Paddle or RevenueCat Billing)                                   | Step 2 below                                             |
 | Test purchases locally in Xcode                                                                                 | Step 12                                                  |
@@ -48,7 +47,7 @@ In ChatGPT, `detail_read` exposes the `web_billing_health` and `subscription_exp
 - If a tool returns `human_action`, relay the required step and pause only the work that depends on it; continue independent authorized work. After the user completes it, call `verify_with`. Do not retry unchanged refusals.
 - On restricted connections only, approval codes come from a signed-in human via `appsolo:approval_request`; never invent, guess or reuse one. Call it with the gated tool and your arguments, relay what it says, wait for the code, send the same call again with it as `approval`.
 - Store-side subscription actions move real money and access. Preview with `dry_run` (the default), show the plan, then send with its `fingerprint`. A refund send, and turning `appsolo:subscription_actions_set` on, need a person's approval code on every connection, Codex and Claude Code included: relay the `human_action`, wait for the code, send the same call with it as `approval`. These codes do not come from `appsolo:approval_request`. Details in references/customers.md.
-- A write that changes what real users are served (an active offering rule, a paywall publish, an experiment pause or resume) answers its plan first; send `confirm: true` with that plan's fingerprint when it matches the user's request.
+- A write that changes what real users are served (an active offering rule, a paywall publish) answers its plan first; send `confirm: true` with that plan's fingerprint when it matches the user's request.
 - `appsolo:catalog_push_preview` before every `appsolo:catalog_push`; pass its `fingerprint` as `rehearsed`. Change anything after the preview and you preview again.
 - Never push a price you have not matched to a store price point (Step 5). A price is an integer in USD micros: `4_990_000` is $4.99.
 - Enable `appsolo:catalog_push_set` through MCP when the user authorized store setup and the connection has admin access. Never use `activate` or `submit_for_review` unless the user asked for that.
@@ -88,7 +87,7 @@ In ChatGPT, `detail_read` exposes the `web_billing_health` and `subscription_exp
 
 ## When it breaks
 
-Full table in references/pitfalls.md (read when any step fails or a refusal appears). For a customer action or a paywall draft, rule or experiment, the reference for that job has its own list.
+Full table in references/pitfalls.md (read when any step fails or a refusal appears). For a customer action or a paywall draft or rule, the reference for that job has its own list.
 
 - `first_product_requires_binary` -> a human must submit the app's first product together with a binary in App Store Connect. Relay `human_action`, stop. Later products go through MCP.
 - `price_point_territory_mismatch` -> wrong price point for the territory or product. Nothing was sent. Resolve again with `appsolo:catalog_price_preview`, preview again.
