@@ -133,15 +133,10 @@ Read the whole result: `approval_required: false` is informational, not a reason
 
 ## 5. Plans
 
-Call `appsolo:plan_get` once during setup. If `plan.slug` is `free`, tell the
-person plainly: Free is test mode. Only test data is shown (sandbox purchases,
-and events and crashes from debug, TestFlight and test builds); real
-production traffic is accepted but locked (counts only, kept 14 days, then
-deleted without a plan). Releasing to the stores on Free is a bad idea.
-
-Before any production release (`submission_*`, a store upload, a rollout),
-check `appsolo:plan_get` again; if still Free, say so and offer a plan from
-`appsolo:plan_list`. Only after the person agrees, call
+Every plan, the free one included, carries real production data: nothing
+needs a plan before a store release. `appsolo:plan_get` shows the
+workspace's plan and usage against its limits; `appsolo:plan_list` the plans
+and prices. When the person asks for a plan, and only after they agree, call
 `appsolo:plan_request` with `plan`, `interval`, optional `note`, and
 `confirm: true` (without `confirm` it only previews), then relay
 `what_happens_next`.

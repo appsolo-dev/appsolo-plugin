@@ -67,8 +67,8 @@ Read [references/preflight.md](references/preflight.md). In short:
    connected at all: `npx appsolo@latest init` in the project installs the
    plugin in Claude Code and Codex without a token (the steps for any agent
    are at `https://appsolo.dev/start`).
-2. `appsolo:plan_get`, once: see [Plans](#plans) below for what to tell the
-   user on Free.
+2. `appsolo:plan_get`, once: note the plan and its limits (see
+   [Plans](#plans) below).
 3. Detect the stack from files, first match wins: Expo, bare React Native, native
    iOS, native Android, other. Native and other stacks use **setup-native** for
    Step 5 only; Steps 1-4, 6, 8 and 9 still apply to them.
@@ -128,7 +128,7 @@ Expo and React Native: read
 from the template, invoke it at the app root before render, and wire exactly the
 capabilities ticked in Step 2. Install the current SDK, never an older pinned
 one: it marks each request with its build (`X-Appsolo-Environment`), and with
-an older SDK every event reads as production (locked on Free). Native iOS, native Android or an unknown stack:
+an older SDK every event reads as production. Native iOS, native Android or an unknown stack:
 load the **setup-native** skill instead and continue at Step 6.
 
 ## Step 6 - Wire identity
@@ -159,21 +159,14 @@ state plainly that you cannot run the app here, tell the user the dev-client
 launch should log `[appsolo] configured…`, say the Session Start line (until
 something calls `Analytics.track`, the dashboard shows one event per launch),
 list the capabilities wired, and separate adopted from created. Do not claim
-the integration works from the files alone: say what you could not verify. On
-Free, end with the test-mode line from [Plans](#plans) and that a plan comes
-before the first store release.
+the integration works from the files alone: say what you could not verify.
 
 ## Plans
 
-Call `appsolo:plan_get` once during setup. If `plan.slug` is `free`, tell the
-person plainly: Free is test mode. Only test data is shown (sandbox purchases,
-and events and crashes from debug, TestFlight and test builds); real
-production traffic is accepted but locked (counts only, kept 14 days, then
-deleted without a plan). Releasing to the stores on Free is a bad idea.
-
-Before any production release (`submission_*`, a store upload, a rollout),
-check `appsolo:plan_get` again; if still Free, say so and offer a plan from
-`appsolo:plan_list`. Only after the person agrees, call
+Every plan, the free one included, carries real production data: nothing
+needs a plan before a store release. `appsolo:plan_get` shows the
+workspace's plan and usage against its limits; `appsolo:plan_list` the plans
+and prices. When the person asks for a plan, and only after they agree, call
 `appsolo:plan_request` with `plan`, `interval`, optional `note`, and
 `confirm: true` (without `confirm` it only previews), then relay
 `what_happens_next`.
